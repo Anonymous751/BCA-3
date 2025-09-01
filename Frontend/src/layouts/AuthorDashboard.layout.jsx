@@ -34,9 +34,9 @@ export default function AuthorDashboardLayout() {
         </nav>
       </motion.aside>
 
-      <main className="flex-1 ml-64 p-6">
-        <Outlet />
-<AuthorOverview />
+      <main className="flex-1 ml-64">
+       <Outlet />  
+{/* <AuthorOverview /> */}
       </main>
     </div>
   );

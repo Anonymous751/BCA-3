@@ -15,6 +15,7 @@ import commentRoutes from "../Backend/myapp/domains/comments/routes/comment.rout
 import likeRoutes from "../Backend/myapp/domains/likes/routes/likes.route.js";
 import connectDB from "./config/db.config.js";
 
+
 const app = express();
 
 // __dirname replacement in ES modules
@@ -33,7 +34,6 @@ app.use("/api/users",  userRoutes)
 app.use("/api/blogs",  blogRoutes)
 app.use("/api/comments", commentRoutes)
 app.use("/api/likes", likeRoutes)
-
 
 // catch 404 and forward to error handler
 app.use((req, res, next) => {

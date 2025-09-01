@@ -9,39 +9,33 @@ import { sendOTPEmail } from "../../../../helpers/email.helper.js";
 
 class UserService {
   // Register User
-  static async registerUserService({
+static async registerUserService({ username, email, password, roles = ["Reader"], avatar = null }) {
+  const existingUser = await User.findOne({ email });
+  if (existingUser) throw new Error("User already exists with this email");
+
+  const hashedPassword = await hashPassword(password);
+  const otp = generateOTP();
+
+  const user = await User.create({
     username,
     email,
-    password,
-    roles = ["Reader"],
-    avatar = null,
-  }) {
-    const existingUser = await User.findOne({ email });
-    if (existingUser) throw new Error("User already exists with this email");
+    password: hashedPassword,
+    roles,
+    avatar,   // 👈 stores GridFS ObjectId
+    otp,
+    otpResendCount: 0,
+    isBlocked: false,
+  });
 
-    const hashedPassword = await hashPassword(password);
-    const otp = generateOTP();
-
-    const user = await User.create({
-      username,
-      email,
-      password: hashedPassword,
-      roles,
-      avatar,
-      otp,
-      otpResendCount: 0, // initialize resend count
-      isBlocked: false, // initialize block flag
-    });
-
-    return {
-      id: user._id,
-      username: user.username,
-      email: user.email,
-      roles: user.roles,
-      avatar: user.avatar,
-      otp,
-    };
-  }
+  return {
+    id: user._id,
+    username: user.username,
+    email: user.email,
+    roles: user.roles,
+    avatar: user.avatar, // GridFS ObjectId
+    otp,
+  };
+}
 
   // Get All Users
   static async getAllUsersService() {

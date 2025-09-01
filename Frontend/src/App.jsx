@@ -13,6 +13,8 @@ import AdminDashboardLayout from "./layouts/AdminDashboard.layout.jsx";
 import AuthorDashboardLayout from "./layouts/AuthorDashboard.layout.jsx";
 import ReaderDashboardLayout from "./layouts/ReaderDashboard.layout.jsx";
 import "./App.css";
+import Profile from "./features/users/components/Profile.component.jsx";
+import CreateBlogPage from "./features/blogs/pages/CreateBlog.page.jsx";
 // Lazy-loaded pages
 const BlogListPage = lazy(() =>
   import("./features/blogs/pages/BlogList.page.jsx")
@@ -43,6 +45,8 @@ const router = createBrowserRouter([
       { path: "register", element: <RegisterPage /> },
       { path: "verify-otp", element: <VerifyOtpPage /> },
       { path: "forget-password", element: <ForgetPasswordPage /> },
+      { path: "profile", element: <Profile /> },
+      { path: "admin/blogs", element: <BlogListPage /> },
     ],
   },
   {
@@ -59,7 +63,7 @@ const router = createBrowserRouter([
     element: <AuthorDashboardLayout />,
     children: [
       { path: "blogs", element: <h1>My Blogs</h1> },
-      { path: "write", element: <h1>Write Blog</h1> },
+      { path: "create-blog", element: <CreateBlogPage /> },
       { path: "stats", element: <h1>Blog Stats</h1> },
     ],
   },

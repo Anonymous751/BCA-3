@@ -11,44 +11,41 @@ const cookieOptions = {
 class UserController {
 
     // Register Users
-    static async registerUser(req, res) {
-        try {
-            const { username, email, password, confirm_password, roles, avatar } = req.body;
-            if (!username || !email || !password || !confirm_password) {
-                return res.status(400).json({ error: "All fields are required" });
-            }
-            if (password !== confirm_password) {
-                return res.status(400).json({ error: "Passwords do not match" });
-            }
+static async registerUser(req, res) {
+  try {
+    const { username, email, password, confirm_password, roles } = req.body;
 
-            const { user, otp } = await UserService.registerUserService({
-                username,
-                email,
-                password,
-                roles,
-                avatar,
-            });
-
-            try {
-                const info = await sendOTPEmail(email, otp);
-                return res.status(201).json({
-                    message: "✅ User registered successfully",
-                    user,
-                    otp, // remove in production
-                    previewURL: info ? info.previewURL || null : null,
-                });
-            } catch (mailErr) {
-                return res.status(201).json({
-                    message: "✅ User registered (email failed)",
-                    user,
-                    otp,
-                    emailError: mailErr.message,
-                });
-            }
-        } catch (err) {
-            return res.status(500).json({ error: err.message });
-        }
+    if (!username || !email || !password || !confirm_password) {
+      return res.status(400).json({ error: "All fields are required" });
     }
+
+    if (password !== confirm_password) {
+      return res.status(400).json({ error: "Passwords do not match" });
+    }
+
+    // ✅ avatar from GridFS (store ObjectId)
+    const avatarId = req.file ? req.file.id : null;
+
+    const user = await UserService.registerUserService({
+      username,
+      email,
+      password,
+      roles,
+      avatar: avatarId,  // store GridFS file ID
+    });
+
+    console.log("📩 OTP for user:", email, "is", user.otp);
+
+    return res.status(201).json({
+      message: "✅ User registered successfully",
+      user,
+      otp: user.otp, // expose for testing only
+    });
+
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
+}   
 
     // Get All Users
     static async getUsers(req, res) {
@@ -152,15 +149,21 @@ class UserController {
     }
 
     // Request Password Reset to OTP
-    static async requestPasswordReset(req, res) {
-        try {
-            const { email } = req.body;
-            const result = await UserService.requestPasswordReset(email);
-            return res.status(200).json(result);
-        } catch (err) {
-            return res.status(400).json({ error: err.message });
-        }
-    }
+  static async requestPasswordReset(req, res) {
+  try {
+    const { email } = req.body;
+    const response = await UserService.requestPasswordReset(email);
+
+    console.log("✅ Password reset service response:", response);
+
+    // make sure you send response
+    return res.status(200).json(response);
+  } catch (error) {
+    console.error("❌ requestPasswordReset error:", error.message);
+    return res.status(500).json({ error: error.message });
+  }
+}
+
 
     // Reset Password with OTP
     static async resetPasswordWithOTP(req, res) {

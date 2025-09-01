@@ -17,6 +17,12 @@ export default function RegisterPage() {
     setAvatar(URL.createObjectURL(e.target.files[0]));
   };
 
+  const inputClasses =
+    "peer w-full pl-10 pr-3 pt-5 pb-2 border-b-2 border-gray-300 focus:border-indigo-600 outline-none text-gray-700";
+
+  const labelClasses =
+    "absolute left-10 text-gray-500 text-sm transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-base peer-focus:-top-1 peer-focus:text-xs peer-focus:text-indigo-600";
+
   return (
     <div className="min-h-screen flex items-start justify-center bg-gradient-to-r from-indigo-600 to-purple-700 px-4 pt-28 pb-20">
       <motion.div
@@ -32,100 +38,66 @@ export default function RegisterPage() {
         <form className="space-y-6">
           {/* Username */}
           <div className="relative">
-            <div className="flex items-center rounded-lg px-3 py-2 bg-gray-100">
-              <FaUser className="text-gray-400 mr-3" />
-              <input
-                type="text"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-
-                onBlur={() => setUsername(username)}
-                placeholder="Username"
-                className="w-full outline-none bg-transparent text-gray-700 pt-2 pb-1 placeholder-transparent"
-              />
-            </div>
-            <label
-              className={`absolute left-10 text-gray-400 text-sm pointer-events-none transition-all duration-300 ${
-                username ? "-translate-y-3 text-indigo-600 text-xs" : "top-2"
-              }`}
-            >
-              Username
-            </label>
+            <FaUser className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <input
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              className={inputClasses}
+              placeholder=" " // needed for peer-placeholder-shown to work
+            />
+            <label className={labelClasses}>Username</label>
           </div>
 
           {/* Email */}
           <div className="relative">
-            <div className="flex items-center rounded-lg px-3 py-2 bg-gray-100">
-              <FaEnvelope className="text-gray-400 mr-3" />
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email"
-                className="w-full outline-none bg-transparent text-gray-700 pt-2 pb-1 placeholder-transparent"
-              />
-            </div>
-            <label
-              className={`absolute left-10 text-gray-400 text-sm pointer-events-none transition-all duration-300 ${
-                email ? "-translate-y-3 text-indigo-600 text-xs" : "top-2"
-              }`}
-            >
-              Email
-            </label>
+            <FaEnvelope className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className={inputClasses}
+              placeholder=" "
+            />
+            <label className={labelClasses}>Email</label>
           </div>
 
           {/* Password */}
           <div className="relative">
-            <div className="flex items-center rounded-lg px-3 py-2 bg-gray-100">
-              <FaLock className="text-gray-400 mr-3" />
-              <input
-                type={showPassword ? "text" : "password"}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Password"
-                className="w-full outline-none bg-transparent text-gray-700 pt-2 pb-1 placeholder-transparent"
-              />
-              <span
-                className="ml-2 text-gray-400 cursor-pointer"
-                onClick={() => setShowPassword(!showPassword)}
-              >
-                {showPassword ? <FaEyeSlash /> : <FaEye />}
-              </span>
-            </div>
-            <label
-              className={`absolute left-10 text-gray-400 text-sm pointer-events-none transition-all duration-300 ${
-                password ? "-translate-y-3 text-indigo-600 text-xs" : "top-2"
-              }`}
+            <FaLock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <input
+              type={showPassword ? "text" : "password"}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className={inputClasses}
+              placeholder=" "
+            />
+            <label className={labelClasses}>Password</label>
+            <span
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 cursor-pointer"
+              onClick={() => setShowPassword(!showPassword)}
             >
-              Password
-            </label>
+              {showPassword ? <FaEyeSlash /> : <FaEye />}
+            </span>
           </div>
 
           {/* Confirm Password */}
           <div className="relative">
-            <div className="flex items-center rounded-lg px-3 py-2 bg-gray-100">
-              <FaLock className="text-gray-400 mr-3" />
-              <input
-                type={showConfirm ? "text" : "password"}
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Confirm Password"
-                className="w-full outline-none bg-transparent text-gray-700 pt-2 pb-1 placeholder-transparent"
-              />
-              <span
-                className="ml-2 text-gray-400 cursor-pointer"
-                onClick={() => setShowConfirm(!showConfirm)}
-              >
-                {showConfirm ? <FaEyeSlash /> : <FaEye />}
-              </span>
-            </div>
-            <label
-              className={`absolute left-10 text-gray-400 text-sm pointer-events-none transition-all duration-300 ${
-                confirmPassword ? "-translate-y-3 text-indigo-600 text-xs" : "top-2"
-              }`}
+            <FaLock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <input
+              type={showConfirm ? "text" : "password"}
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              className={inputClasses}
+              placeholder=" "
+            />
+            <label className={labelClasses}>Confirm Password</label>
+            <span
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 cursor-pointer"
+              onClick={() => setShowConfirm(!showConfirm)}
             >
-              Confirm Password
-            </label>
+              {showConfirm ? <FaEyeSlash /> : <FaEye />}
+            </span>
           </div>
 
           {/* Role */}
@@ -177,9 +149,12 @@ export default function RegisterPage() {
 
         <p className="text-sm text-gray-500 text-center mt-6">
           Already have an account?{" "}
-          <span className="text-indigo-600 font-semibold cursor-pointer hover:underline transition-all">
-           <NavLink  to="/login"> Login</NavLink>
-          </span>
+          <NavLink
+            to="/login"
+            className="text-indigo-600 font-semibold cursor-pointer hover:underline transition-all"
+          >
+            Login
+          </NavLink>
         </p>
       </motion.div>
     </div>
